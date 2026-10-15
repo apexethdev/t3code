@@ -58,9 +58,7 @@ import {
 import { Button } from "./ui/button";
 import { revealThreadTerminal } from "../lib/revealThreadTerminal";
 import { preloadThreadTerminalDrawer } from "./PersistentThreadTerminals";
-import { isTerminalDockEligible } from "../lib/terminalDock";
-import { getClientSettingsSnapshot } from "../hooks/useSettings";
-import { RIGHT_PANEL_INLINE_LAYOUT_MEDIA_QUERY } from "../rightPanelLayout";
+import { getTerminalDockEligibleSnapshot } from "../hooks/useThreadTerminalVisible";
 
 import { useEnvironmentQuery } from "../state/query";
 import {
@@ -1155,14 +1153,7 @@ export function ThreadTerminalStatusButton({
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
-            revealThreadTerminal(
-              threadRef,
-              terminalId,
-              isTerminalDockEligible({
-                settingEnabled: getClientSettingsSnapshot().terminalDockRightPanel,
-                sheetLayout: window.matchMedia(RIGHT_PANEL_INLINE_LAYOUT_MEDIA_QUERY).matches,
-              }),
-            );
+            revealThreadTerminal(threadRef, terminalId, getTerminalDockEligibleSnapshot());
             onThreadActivate(threadRef);
           }}
         />
