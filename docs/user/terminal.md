@@ -30,3 +30,7 @@ On iOS/iPadOS, long-press the terminal to paste or choose **Select Text**.
 ## fish shell
 
 T3 Code launches `fish` with `no-query-term` to avoid startup delays, which overrides universal `fish_features`. To keep custom flags or re-enable `query-term`, export `fish_features` in the environment that launches T3 Code.
+
+## Position
+
+On web and desktop, **Dock terminal in right panel** in General settings shows the terminal drawer at the bottom of the right panel instead of under the chat. It hides with the panel, and the terminal shortcut (`mod+j` by default) reopens both.
