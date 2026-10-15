@@ -403,3 +403,13 @@ it.each(["chatgpt", "openai"])(
     expect(settings.speechCorrectionWord).toBe("correct");
   },
 );
+describe("ClientSettings terminal dock", () => {
+  it("keeps the terminal under the chat for settings saved before the option existed", () => {
+    expect(decodeClientSettings({}).terminalDockRightPanel).toBe(false);
+  });
+
+  it("persists an opt-in through storage", () => {
+    const preference = { terminalDockRightPanel: true };
+    expect(encodeClientSettings(decodeClientSettings(preference))).toMatchObject(preference);
+  });
+});
