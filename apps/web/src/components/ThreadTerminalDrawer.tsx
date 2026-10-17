@@ -1477,6 +1477,8 @@ function TerminalSessionViewport({
 
 interface ThreadTerminalDrawerProps {
   mode?: "drawer" | "panel";
+  /** Drawer docked under the right panel: adds a "Terminal" header row. */
+  docked?: boolean;
   threadRef: ScopedThreadRef;
   threadId: ThreadId;
   cwd: string;
@@ -1514,6 +1516,18 @@ function FloatingTerminalToolbar({ children }: { children: ReactNode }) {
       <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">
         {children}
       </div>
+    </div>
+  );
+}
+
+/** Separates a docked drawer from the right panel surface above it. */
+function DockedTerminalHeader({ children }: { children?: ReactNode }) {
+  return (
+    <div className="flex h-8 shrink-0 items-center justify-between gap-2 px-3">
+      <span className="text-xs font-medium text-muted-foreground">
+        <T>Terminal</T>
+      </span>
+      {children}
     </div>
   );
 }
@@ -1753,6 +1767,7 @@ function TerminalSidebarGroup({
 
 export default function ThreadTerminalDrawer({
   mode = "drawer",
+  docked = false,
   threadRef,
   threadId,
   cwd,
@@ -2116,8 +2131,12 @@ export default function ThreadTerminalDrawer({
         style={isPanel ? undefined : { height: `var(${DRAG_HEIGHT_PROPERTY}, ${drawerHeight}px)` }}
       >
         {resizeHandle}
-        {hideTerminalButton && (
-          <FloatingTerminalToolbar>{hideTerminalButton}</FloatingTerminalToolbar>
+        {docked ? (
+          <DockedTerminalHeader>
+            {hideTerminalButton && <div className="inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">{hideTerminalButton}</div>}
+          </DockedTerminalHeader>
+        ) : (
+          hideTerminalButton && <FloatingTerminalToolbar>{hideTerminalButton}</FloatingTerminalToolbar>
         )}
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-4 py-6 text-center text-sm text-muted-foreground">
           <p>
@@ -2136,6 +2155,56 @@ export default function ThreadTerminalDrawer({
     );
   }
 
+  const singleTerminalActions = (
+    <>
+      <TerminalActionButton
+        disabled={!canOperateTerminal}
+        className={`p-1 text-foreground/90 transition-colors ${
+          hasReachedSplitLimit
+            ? "cursor-not-allowed opacity-64 hover:bg-transparent"
+            : "hover:bg-accent"
+        }`}
+        onClick={onSplitTerminalAction}
+        label={splitTerminalActionLabel}
+      >
+        <SquareSplitHorizontal className="size-3.25" />
+      </TerminalActionButton>
+      <div className="h-4 w-px bg-border/80" />
+      <TerminalActionButton
+        disabled={!canOperateTerminal}
+        className={`p-1 text-foreground/90 transition-colors ${
+          hasReachedSplitLimit
+            ? "cursor-not-allowed opacity-64 hover:bg-transparent"
+            : "hover:bg-accent"
+        }`}
+        onClick={onSplitTerminalVerticalAction}
+        label={splitTerminalVerticalActionLabel}
+      >
+        <SquareSplitVertical className="size-3.25" />
+      </TerminalActionButton>
+      <div className="h-4 w-px bg-border/80" />
+      <TerminalActionButton
+        disabled={!canOperateTerminal}
+        className="p-1 text-foreground/90 transition-colors hover:bg-accent"
+        onClick={onNewTerminalAction}
+        label={newTerminalActionLabel}
+      >
+        <Plus className="size-3.25" />
+      </TerminalActionButton>
+      <div className="h-4 w-px bg-border/80" />
+      <TerminalActionButton
+        disabled={!canOperateTerminal}
+        className="p-1 text-foreground/90 transition-colors hover:bg-accent"
+        onClick={() => confirmCloseTerminal(resolvedActiveTerminalId)}
+        label={closeTerminalActionLabel}
+      >
+        <Trash2 className="size-3.25" />
+      </TerminalActionButton>
+      {hideTerminalButton && <div className="h-4 w-px bg-border/80" />}
+      {hideTerminalButton}
+    </>
+  );
+
   return (
     <aside
       ref={drawerRef}
@@ -2147,54 +2216,12 @@ export default function ThreadTerminalDrawer({
     >
       {resizeHandle}
 
-      {!hasTerminalSidebar && (
-        <FloatingTerminalToolbar>
-          <TerminalActionButton
-            disabled={!canOperateTerminal}
-            className={`p-1 text-foreground/90 transition-colors ${
-              hasReachedSplitLimit
-                ? "cursor-not-allowed opacity-64 hover:bg-transparent"
-                : "hover:bg-accent"
-            }`}
-            onClick={onSplitTerminalAction}
-            label={splitTerminalActionLabel}
-          >
-            <SquareSplitHorizontal className="size-3.25" />
-          </TerminalActionButton>
-          <div className="h-4 w-px bg-border/80" />
-          <TerminalActionButton
-            disabled={!canOperateTerminal}
-            className={`p-1 text-foreground/90 transition-colors ${
-              hasReachedSplitLimit
-                ? "cursor-not-allowed opacity-64 hover:bg-transparent"
-                : "hover:bg-accent"
-            }`}
-            onClick={onSplitTerminalVerticalAction}
-            label={splitTerminalVerticalActionLabel}
-          >
-            <SquareSplitVertical className="size-3.25" />
-          </TerminalActionButton>
-          <div className="h-4 w-px bg-border/80" />
-          <TerminalActionButton
-            disabled={!canOperateTerminal}
-            className="p-1 text-foreground/90 transition-colors hover:bg-accent"
-            onClick={onNewTerminalAction}
-            label={newTerminalActionLabel}
-          >
-            <Plus className="size-3.25" />
-          </TerminalActionButton>
-          <div className="h-4 w-px bg-border/80" />
-          <TerminalActionButton
-            disabled={!canOperateTerminal}
-            className="p-1 text-foreground/90 transition-colors hover:bg-accent"
-            onClick={() => confirmCloseTerminal(resolvedActiveTerminalId)}
-            label={closeTerminalActionLabel}
-          >
-            <Trash2 className="size-3.25" />
-          </TerminalActionButton>
-          {hideTerminalButton && <div className="h-4 w-px bg-border/80" />}
-          {hideTerminalButton}
-        </FloatingTerminalToolbar>
+      {docked ? (
+        <DockedTerminalHeader>
+          {hasTerminalSidebar ? null : <div className="inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">{singleTerminalActions}</div>}
+        </DockedTerminalHeader>
+      ) : (
+        !hasTerminalSidebar && <FloatingTerminalToolbar>{singleTerminalActions}</FloatingTerminalToolbar>
       )}
 
       <div className="min-h-0 w-full flex-1">
@@ -2202,6 +2229,7 @@ export default function ThreadTerminalDrawer({
           className={cn(
             "flex h-full min-h-0 bg-(--terminal-background)",
             hasTerminalSidebar && "gap-1.5",
+            docked && "pt-2",
           )}
         >
           <div className="min-w-0 flex-1">

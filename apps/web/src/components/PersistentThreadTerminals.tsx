@@ -52,6 +52,7 @@ interface PersistentThreadTerminalDrawerProps {
   threadRef: { environmentId: EnvironmentId; threadId: ThreadId };
   threadId: ThreadId;
   active: boolean;
+  docked: boolean;
   composerHeight: number;
   launchContext: PersistentTerminalLaunchContext | null;
   onTerminalOpenChange: (open: boolean) => void;
@@ -68,6 +69,7 @@ export const PersistentThreadTerminalDrawer = memo(function PersistentThreadTerm
   threadRef,
   threadId,
   active,
+  docked,
   composerHeight,
   launchContext,
   onTerminalOpenChange,
@@ -224,6 +226,7 @@ export const PersistentThreadTerminalDrawer = memo(function PersistentThreadTerm
       >
         <div className="min-h-0 overflow-clip">
           <ThreadTerminalDrawer
+            docked={docked}
             threadRef={threadRef}
             threadId={threadId}
             cwd={cwd}

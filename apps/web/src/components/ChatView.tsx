@@ -4121,6 +4121,7 @@ export default function ChatView(props: ChatViewProps) {
     <ChatTerminalDrawers
       activeThreadKey={activeThreadKey}
       activeTerminalOpen={Boolean(terminalUiState.terminalOpen)}
+      docked={terminalDockEligible}
       composerHeight={composerReservedHeight}
       launchContext={activeTerminalLaunchContext ?? null}
       onTerminalOpenChange={setTerminalOpenStable}
