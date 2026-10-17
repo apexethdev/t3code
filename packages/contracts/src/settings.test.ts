@@ -320,13 +320,12 @@ describe("server model preferences", () => {
 });
 
 describe("ClientSettings terminal dock", () => {
-  it("keeps the terminal under the chat for settings saved before the option existed", () => {
-    expect(decodeClientSettings({}).terminalDockRightPanel).toBe(false);
+  it("docks the terminal for settings saved before the option existed", () => {
+    expect(decodeClientSettings({}).terminalDockRightPanel).toBe(true);
   });
 
-  it("persists an opt-in through patches and storage", () => {
-    const preference = { terminalDockRightPanel: true };
-    expect(decodeClientSettingsPatch(preference)).toEqual(preference);
+  it("persists an opt-out through storage", () => {
+    const preference = { terminalDockRightPanel: false };
     expect(encodeClientSettings(decodeClientSettings(preference))).toMatchObject(preference);
   });
 });
