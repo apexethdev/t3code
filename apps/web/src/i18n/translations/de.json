@@ -22802,5 +22802,10 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["Navigationseinträge: ", ["enabled"], " von ", ["total"], " an"]
+  "4ffc7bec32e0b867": ["Navigationseinträge: ", ["enabled"], " von ", ["total"], " an"],
+  "b0e84e35de44a0c3": "Terminal",
+  "e60ce2de4c573dbd": "Dock terminal in right panel",
+  "99c5977fca46c61a": "Reset terminal position to default",
+  "67b675ad1172bded": "Show the terminal at the bottom of the right panel instead of under the chat. Applies when the panel sits beside the chat.",
+  "97814c334faeb1d5": "terminal drawer bottom position layout ide"
 }
