@@ -23879,5 +23879,10 @@
   "db7510b9fd01d062": "Remplacements",
   "4b0d04596075e4c8": "Chaque dépôt utilise le compte par défaut. Ajoutez un remplacement pour utiliser un autre identifiant pour un propriétaire ou un dépôt.",
   "1c62629150f90c20": "Tous les dépôts de ce propriétaire",
-  "d474542c17ada902": "Ajouter un remplacement"
+  "d474542c17ada902": "Ajouter un remplacement",
+  "b0e84e35de44a0c3": "Terminal",
+  "e60ce2de4c573dbd": "Dock terminal in right panel",
+  "99c5977fca46c61a": "Reset terminal position to default",
+  "67b675ad1172bded": "Show the terminal at the bottom of the right panel instead of under the chat. Applies when the panel sits beside the chat.",
+  "97814c334faeb1d5": "terminal drawer bottom position layout ide"
 }

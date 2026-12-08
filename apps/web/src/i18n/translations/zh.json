@@ -22128,5 +22128,10 @@
   "db7510b9fd01d062": "覆盖",
   "4b0d04596075e4c8": "所有仓库都使用默认账户。添加覆盖即可为某个所有者或仓库使用其他登录账户。",
   "1c62629150f90c20": "此所有者的所有仓库",
-  "d474542c17ada902": "添加覆盖"
+  "d474542c17ada902": "添加覆盖",
+  "b0e84e35de44a0c3": "Terminal",
+  "e60ce2de4c573dbd": "Dock terminal in right panel",
+  "99c5977fca46c61a": "Reset terminal position to default",
+  "67b675ad1172bded": "Show the terminal at the bottom of the right panel instead of under the chat. Applies when the panel sits beside the chat.",
+  "97814c334faeb1d5": "terminal drawer bottom position layout ide"
 }

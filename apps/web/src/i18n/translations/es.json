@@ -23771,5 +23771,10 @@
   "db7510b9fd01d062": "Anulaciones",
   "4b0d04596075e4c8": "Todos los repositorios usan la cuenta predeterminada. Añade una anulación para usar otro inicio de sesión en un propietario o repositorio.",
   "1c62629150f90c20": "Todos los repositorios de este propietario",
-  "d474542c17ada902": "Añadir anulación"
+  "d474542c17ada902": "Añadir anulación",
+  "b0e84e35de44a0c3": "Terminal",
+  "e60ce2de4c573dbd": "Dock terminal in right panel",
+  "99c5977fca46c61a": "Reset terminal position to default",
+  "67b675ad1172bded": "Show the terminal at the bottom of the right panel instead of under the chat. Applies when the panel sits beside the chat.",
+  "97814c334faeb1d5": "terminal drawer bottom position layout ide"
 }
