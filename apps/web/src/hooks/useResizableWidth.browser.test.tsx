@@ -22,7 +22,7 @@ function Panel({ defaultWidth }: { defaultWidth: number }) {
 }
 
 describe("useResizableWidth", () => {
-  it("follows a responsive default until the user saves a width", async () => {
+  it("follows a responsive default until the user saves a width, and again after a reset", async () => {
     const previous = localStorage.getItem(STORAGE_KEY);
     localStorage.removeItem(STORAGE_KEY);
     try {
@@ -39,6 +39,14 @@ describe("useResizableWidth", () => {
       await screen.unmount();
       await using restored = await render(<Panel defaultWidth={200} />, { router: false });
       expect(restored.container.textContent).toBe("350");
+
+      await act(() =>
+        restored.container
+          .querySelector('[role="separator"]')!
+          .dispatchEvent(new MouseEvent("dblclick", { bubbles: true })),
+      );
+      expect(restored.container.textContent).toBe("200");
+      expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     } finally {
       if (previous === null) localStorage.removeItem(STORAGE_KEY);
       else localStorage.setItem(STORAGE_KEY, previous);

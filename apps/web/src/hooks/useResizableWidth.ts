@@ -26,6 +26,8 @@ export interface ResizableWidthHandlers {
   readonly onPointerUp: (event: ReactPointerEvent<HTMLElement>) => void;
   readonly onPointerCancel: (event: ReactPointerEvent<HTMLElement>) => void;
   readonly onLostPointerCapture: (event: ReactPointerEvent<HTMLElement>) => void;
+  /** Forgets the saved width, so the panel follows its default again. */
+  readonly onDoubleClick: () => void;
 }
 
 /** Uses the current default until a width is chosen; persists on drag end, not every frame. */
@@ -54,6 +56,9 @@ export function useResizableWidth(options: UseResizableWidthOptions): {
     writeLocalStorageValue(nextStorageKey, nextWidth, null, StoredWidthSchema, {
       keepRejected: true,
     });
+
+  // Null forgets the saved width, so the panel follows its default again.
+  const resetWidth = () => writeLocalStorageValue(storageKey, null, null, StoredWidthSchema);
 
   const drag = useResizeDrag<HTMLElement>((event) => {
     const host = event.currentTarget.parentElement;
@@ -98,6 +103,7 @@ export function useResizableWidth(options: UseResizableWidthOptions): {
       onPointerUp: drag.onPointerUp,
       onPointerCancel: drag.onPointerCancel,
       onLostPointerCapture: drag.onLostPointerCapture,
+      onDoubleClick: resetWidth,
     },
   };
 }
