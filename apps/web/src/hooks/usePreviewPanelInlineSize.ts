@@ -15,7 +15,8 @@ const PREVIEW_PANEL_MIN_WIDTH = 360;
 const PREVIEW_PANEL_MAX_WIDTH_FRACTION = 0.7;
 /** Below this, the sibling chat column's composer overflows. */
 const SIBLING_COLUMN_MIN_WIDTH = 360;
-const PREVIEW_PANEL_DEFAULT_WIDTH = 540;
+/** A share of the window, so the default scales from a laptop screen to a wide display. */
+const PREVIEW_PANEL_DEFAULT_WIDTH_FRACTION = 0.4;
 
 export function usePreviewPanelInlineSize(
   options: {
@@ -27,12 +28,14 @@ export function usePreviewPanelInlineSize(
 ): PreviewPanelInlineSize {
   const enabled = options.enabled ?? true;
   const container = options.container;
-  const [maxWidth, setMaxWidth] = useState(() =>
-    getPreviewPanelMaxWidth(typeof window === "undefined" ? 1280 : window.innerWidth),
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window === "undefined" ? 1280 : window.innerWidth,
   );
+  const [maxWidth, setMaxWidth] = useState(() => getPreviewPanelMaxWidth(viewportWidth));
   const { width, handlers } = useResizableWidth({
     storageKey: options.widthStorageKey ?? PREVIEW_PANEL_WIDTH_STORAGE_KEY,
-    defaultWidth: options.defaultWidth ?? PREVIEW_PANEL_DEFAULT_WIDTH,
+    defaultWidth:
+      options.defaultWidth ?? Math.round(viewportWidth * PREVIEW_PANEL_DEFAULT_WIDTH_FRACTION),
     minWidth: PREVIEW_PANEL_MIN_WIDTH,
     maxWidth,
     edge: "left",
@@ -45,6 +48,7 @@ export function usePreviewPanelInlineSize(
     // flash on mount. Only the derived cap is stored: the row resizes every frame
     // of a sidebar drag, but an unchanged cap skips re-rendering the owner.
     const measure = () => {
+      setViewportWidth(view.innerWidth);
       setMaxWidth(getPreviewPanelMaxWidth(view.innerWidth, row?.clientWidth));
     };
     measure();
