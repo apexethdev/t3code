@@ -2390,6 +2390,7 @@ export default function ChatView(props: ChatViewProps) {
     addTerminalSurfaceStable,
     closePanelTerminalStable,
     lastInvokedScriptByProjectId,
+    openTerminalByDefaultStable,
     runProjectScriptStable,
     runShellCommandStable,
     setTerminalOpenStable,
@@ -2695,6 +2696,30 @@ export default function ChatView(props: ChatViewProps) {
     timelineAnchorMessageId,
     setTimelineAnchor,
   });
+
+  const terminalNeverOpened = useTerminalUiStateStore(
+    (state) => activeThreadKey !== null && !(activeThreadKey in state.terminalUiStateByThreadKey),
+  );
+  const terminalOpenedByDefaultKeyRef = useRef<string | null>(null);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- with docking on, a thread whose terminal was never opened opens it (and the right panel) once on entry; closing either sticks
+  useEffect(() => {
+    if (
+      !terminalDockEligible ||
+      !activeProject ||
+      !activeThreadKey ||
+      !terminalNeverOpened ||
+      terminalOpenedByDefaultKeyRef.current === activeThreadKey
+    )
+      return;
+    terminalOpenedByDefaultKeyRef.current = activeThreadKey;
+    openTerminalByDefaultStable();
+  }, [
+    activeProject,
+    activeThreadKey,
+    openTerminalByDefaultStable,
+    terminalDockEligible,
+    terminalNeverOpened,
+  ]);
 
   useFocusComposerOnThreadOpen(
     activeThreadRef,

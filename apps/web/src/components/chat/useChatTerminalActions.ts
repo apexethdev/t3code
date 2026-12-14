@@ -158,27 +158,23 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
     focusActiveDrawerTerminal(activeThreadRef);
   };
   const setTerminalOpenStable = useStableCallback(setTerminalOpen);
-  const toggleTerminalVisibility = () => {
+  // `focus: false` leaves focus where it is, for the terminal that opens on thread entry.
+  const openTerminal = (focus: boolean) => {
     if (!activeThreadRef) return;
-    const { open: nextOpen, showRightPanel } = resolveTerminalToggle({
-      dockEligible: terminalDockEligible,
-      rightPanelOpen,
-      terminalOpen: terminalUiState.terminalOpen,
-    });
-    if (
-      nextOpen &&
-      !readEnvironmentScope(environmentId, AuthTerminalReadScope) &&
-      !hasTerminalWriteAccess()
-    )
+    if (!readEnvironmentScope(environmentId, AuthTerminalReadScope) && !hasTerminalWriteAccess())
       return;
-    if (showRightPanel) useRightPanelStore.getState().show(activeThreadRef);
+    const focusDrawer = () => {
+      if (focus) focusActiveDrawerTerminal(activeThreadRef);
+    };
+    if (terminalDockEligible && !rightPanelOpen)
+      useRightPanelStore.getState().show(activeThreadRef);
     // Already open but hidden with the closed panel: showing the panel reveals it,
     // and the focus request waits for the docked viewport to mount.
-    if (nextOpen && terminalUiState.terminalOpen) {
-      focusActiveDrawerTerminal(activeThreadRef);
+    if (terminalUiState.terminalOpen) {
+      focusDrawer();
       return;
     }
-    if (nextOpen && hasTerminalWriteAccess() && terminalUiState.terminalIds.length === 0) {
+    if (hasTerminalWriteAccess() && terminalUiState.terminalIds.length === 0) {
       // Server-created setup terminals exist before this client's drawer mounts.
       // Reuse them before allocating a shell from the still-empty UI state.
       // The server lists a closing terminal until its close finishes, which would end the reopen.
@@ -188,16 +184,28 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
         runningTerminalIds.find(isReusable) ?? activeServerOrderedTerminalIds.find(isReusable);
       if (existingTerminalId !== undefined) {
         storeEnsureTerminal(activeThreadRef, existingTerminalId, { open: true, active: true });
-        focusActiveDrawerTerminal(activeThreadRef);
+        focusDrawer();
         return;
       }
       void terminalActions.launchTerminal({
         place: (terminalId) => storeEnsureTerminal(activeThreadRef, terminalId, { open: true }),
       })?.result;
-      focusActiveDrawerTerminal(activeThreadRef);
+      focusDrawer();
       return;
     }
-    setTerminalOpen(nextOpen);
+    storeSetTerminalOpen(activeThreadRef, true);
+    focusDrawer();
+  };
+  const openTerminalByDefaultStable = useStableCallback(() => openTerminal(false));
+  const toggleTerminalVisibility = () => {
+    if (!activeThreadRef) return;
+    const { open } = resolveTerminalToggle({
+      dockEligible: terminalDockEligible,
+      rightPanelOpen,
+      terminalOpen: terminalUiState.terminalOpen,
+    });
+    if (open) openTerminal(true);
+    else setTerminalOpen(false);
   };
   const toggleTerminalVisibilityStable = useStableCallback(toggleTerminalVisibility);
   const splitTerminal = (direction: "horizontal" | "vertical" = "horizontal") => {
@@ -493,6 +501,7 @@ export function useChatTerminalActions(input: ChatTerminalActionsInput) {
     closePanelTerminalStable,
     createNewTerminalStable,
     lastInvokedScriptByProjectId,
+    openTerminalByDefaultStable,
     requestClosePanelTerminalStable,
     requestCloseTerminalStable,
     runProjectScriptStable,
