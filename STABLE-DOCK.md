@@ -16,8 +16,8 @@ Do not open PRs upstream from this branch.
   header, docking on by default), entering a thread always focusing the composer, the right panel
   opening at 40% of the window, double-clicking a resize handle to restore its default, and the
   translated strings. Mostly `apps/web`, plus one setting in `packages/contracts`.
-- It lives in its own worktree, `~/development/t3code-nightly-dock`, so the frontend the app loads
-  never changes with whatever is checked out in the main checkout.
+- It is checked out in the main checkout, `~/development/t3code`, and the Pro's app loads
+  `apps/web/dist` from there. Checking out another branch and building changes the live frontend.
 - `stable-dock` is the old branch for custom DMG builds. It is no longer installed.
 - Remotes: `origin` is the owner's fork. Upstream is `https://github.com/pingdotgg/t3code`.
 
@@ -34,9 +34,9 @@ vp i && vp run check:changed
 cd apps/web && vp build                    # the app reloads when dist/index.html changes
 ```
 
-The MacBook Air (`ssh mbair`) has no checkout. It loads a copy of the build from
-`~/t3code-frontend/dist`; refresh it with `rsync -a --delete apps/web/dist/ mbair:t3code-frontend/dist/`
-once its app is on the same version.
+The MacBook Air (`ssh mbair`) has the same checkout at `~/development/t3code`, without installed
+dependencies, and loads `apps/web/dist` from it. Build here, then copy the build over once its app is on
+the same version: `rsync -a --delete apps/web/dist/ mbair:development/t3code/apps/web/dist/`.
 
 Conflicts are common in `ChatView.tsx`, `ThreadStatusIndicators.tsx`, `terminalFocus.ts` and the
 translation catalogs. For catalogs, take the tag's files, run `vp run i18n:generate` in `apps/web`,
@@ -47,7 +47,7 @@ Pushing a rebased branch to the fork is a force push. Ask the owner first.
 ## Using it
 
 In the desktop app, **View → Use Custom Frontend…**, browse to
-`~/development/t3code-nightly-dock/apps/web/dist`, then **Trust and Use**. **View → Restore Bundled
+`~/development/t3code/apps/web/dist`, then **Trust and Use**. **View → Restore Bundled
 Frontend** switches back.
 
 The official app's settings schema has no dock setting, so it drops it when it saves client
