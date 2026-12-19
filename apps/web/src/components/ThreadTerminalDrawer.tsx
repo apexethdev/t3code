@@ -2133,10 +2133,16 @@ export default function ThreadTerminalDrawer({
         {resizeHandle}
         {docked ? (
           <DockedTerminalHeader>
-            {hideTerminalButton && <div className="inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">{hideTerminalButton}</div>}
+            {hideTerminalButton && (
+              <div className="inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">
+                {hideTerminalButton}
+              </div>
+            )}
           </DockedTerminalHeader>
         ) : (
-          hideTerminalButton && <FloatingTerminalToolbar>{hideTerminalButton}</FloatingTerminalToolbar>
+          hideTerminalButton && (
+            <FloatingTerminalToolbar>{hideTerminalButton}</FloatingTerminalToolbar>
+          )
         )}
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-4 py-6 text-center text-sm text-muted-foreground">
           <p>
@@ -2218,10 +2224,16 @@ export default function ThreadTerminalDrawer({
 
       {docked ? (
         <DockedTerminalHeader>
-          {hasTerminalSidebar ? null : <div className="inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">{singleTerminalActions}</div>}
+          {hasTerminalSidebar ? null : (
+            <div className="inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">
+              {singleTerminalActions}
+            </div>
+          )}
         </DockedTerminalHeader>
       ) : (
-        !hasTerminalSidebar && <FloatingTerminalToolbar>{singleTerminalActions}</FloatingTerminalToolbar>
+        !hasTerminalSidebar && (
+          <FloatingTerminalToolbar>{singleTerminalActions}</FloatingTerminalToolbar>
+        )
       )}
 
       <div className="min-h-0 w-full flex-1">
