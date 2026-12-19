@@ -13,9 +13,10 @@ Do not open PRs upstream from this branch.
   (`vX.Y.Z`); the owner does not want nightly. The base tag must match
   the version in **About T3 Code**, because the installed app supplies the desktop bridge and server.
 - The patch: the dock setting and its follow-ups (shortcut visibility, focus handling, a "Terminal"
-  header, docking on by default), entering a thread always focusing the composer, the right panel
-  opening at 40% of the window, double-clicking a resize handle to restore its default, and the
-  translated strings. Mostly `apps/web`, plus one setting in `packages/contracts`.
+  header, docking on by default), the docked terminal and right panel opening on their own in a
+  thread (new ones too) whose terminal was never opened, a taller default terminal, entering a
+  thread always focusing the composer, the right panel opening at 40% of the window,
+  double-clicking a resize handle to restore its default, and the translated strings. Mostly `apps/web`, plus one setting in `packages/contracts`.
 - It is checked out in the main checkout, `~/development/t3code`, and the Pro's app loads
   `apps/web/dist` from there. Checking out another branch and building changes the live frontend.
 - `stable-dock` is the old branch for custom DMG builds. It is no longer installed.
